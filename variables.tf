@@ -69,3 +69,36 @@ variable "ci_service_principal_object_id" {
   description = "Entra object ID of the governed GitHub Actions OIDC service principal for Key Vault certificate provisioning."
   default     = ""
 }
+
+variable "github_app_id" {
+  type        = string
+  description = "Numeric ID of the GitHub App used by the Copilot CI runner."
+  nullable    = false
+
+  validation {
+    condition     = can(regex("^[0-9]+$", var.github_app_id))
+    error_message = "github_app_id must contain only digits."
+  }
+}
+
+variable "github_app_installation_id" {
+  type        = string
+  description = "Numeric installation ID of the GitHub App on buffingtonbr/Copilot."
+  nullable    = false
+
+  validation {
+    condition     = can(regex("^[0-9]+$", var.github_app_installation_id))
+    error_message = "github_app_installation_id must contain only digits."
+  }
+}
+
+variable "ci_runner_image" {
+  type        = string
+  description = "Digest-pinned Copilot CI runner image in acrmcpbbuf."
+  nullable    = false
+
+  validation {
+    condition     = can(regex("^acrmcpbbuf\\.azurecr\\.io/copilot-ci-runner@sha256:[0-9a-f]{64}$", var.ci_runner_image))
+    error_message = "ci_runner_image must be acrmcpbbuf.azurecr.io/copilot-ci-runner@sha256: followed by a 64-digit lowercase hex digest."
+  }
+}

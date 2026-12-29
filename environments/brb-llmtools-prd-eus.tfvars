@@ -19,3 +19,7 @@ monitoring_workspace_name = "law-monitoring-bbuf"
 # never replace owner data-plane RBAC assignments with the CI principal.
 current_user_object_id         = "5cc6afe4-6e97-4c43-9607-76bf5c8ace93"
 ci_service_principal_object_id = "4f8a0412-240b-4410-97a8-99fe0cd292ee"
+
+github_app_id              = "6455462"
+github_app_installation_id = "199149128"
+ci_runner_image            = "acrmcpbbuf.azurecr.io/copilot-ci-runner@sha256:b6e9b148d7090be7850c092423d17c86c2d9ee43854e2a89772fcd8474bee180"
