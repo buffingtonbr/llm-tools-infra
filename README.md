@@ -61,6 +61,7 @@ separate PC trial label.
   - `.github/workflows/terraform-validate.yml` — fmt / init / validate / tflint / checkov + protected-environment alignment tests on every PR.
   - `.github/workflows/terraform-cd.yml` — manual `workflow_dispatch` on `main` only (`custom_branch_policies = true`, `main` only) calling `BRBuffington/terraform-pipelines-github/.github/workflows/terraform-cd.yml@main` with `pipelines_owner = "BRBuffington"`.
   - GitHub Environments: `personal` (plan, OIDC subject `repo:buffingtonbr/llm-tools-infra:environment:personal`) and `personal-apply` (apply, OIDC subject `repo:buffingtonbr/llm-tools-infra:environment:personal-apply`, gated by `confirm_action=APPLY`).
+- Terraform validation and CD use the `CI_RUNNER` repository variable as a runner label. Leave it unset or empty for GitHub-hosted `ubuntu-latest`; otherwise use a self-hosted label available to this repository.
 
 ### Local read-only inspection
 
