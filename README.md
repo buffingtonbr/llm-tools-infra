@@ -31,6 +31,29 @@ The pre-existing `Key Vault Secrets Officer` assignment remains during the
 Administrator rollout. Remove it only after key, certificate, and secret metadata
 access is verified through the new role.
 
+## Copilot CI runner
+
+`copilot-ci-runner` is an event-driven Container Apps Job in `rg-copilot-ci`
+(`eastus2`). It scales from zero to three executions for `buffingtonbr/Copilot`
+jobs labeled `copilot-aca` and sends console and platform logs to
+`law-monitoring-bbuf`. The separate subscription budget `billing-month` alerts
+above 80% of `monthly_budget_amount` on the billing cycle.
+
+Before the governed deployment, supply the real `github_app_id`,
+`github_app_installation_id`, and `ci_runner_image` in the environment tfvars.
+The image must already be published as
+`acrmcpbbuf.azurecr.io/copilot-ci-runner@sha256:<digest>`. The GitHub App must be
+installed on `buffingtonbr/Copilot`, with its PEM stored separately as
+`github-runner-app-key` in `kv-llmtools-personal`. Never put the PEM in tfvars.
+
+The job waits for ACR and secret-scoped RBAC. ACA uses the identity for image
+pull and Key Vault resolution, but neither container can use it. The key is
+available to the KEDA scaler and, among containers, only to the `register` init
+container. The main runner receives only the `/shared/jitconfig` handoff path.
+After verifying startup and credential isolation, set Copilot's `CI_RUNNER` to
+`copilot-aca`. Clear it to revert to GitHub-hosted CI; `copilot-pc-trial` is the
+separate PC trial label.
+
 ## Backend & Governed CD
 
 - Remote state in `tfstatebbuf01` / container `tfstate` / nested per-config key `llm-tools/brb-llmtools-prd-eus.tfstate` (migrated from flat `llm-tools.tfstate` with a timestamped backup under `llm-tools/backups/2026-11-17-pre-cd-migration/llm-tools.tfstate`).
